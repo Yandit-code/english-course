@@ -1,0 +1,20 @@
+# Автоматическая проверка курса Engladder: запускается на каждый коммит в main и на каждый pull request.
+# Результат виден на вкладке Actions и значком рядом с коммитом: зелёная галочка или красный крестик.
+# Сайт GitHub Pages обновляется независимо от этой проверки (крестик не блокирует публикацию).
+name: Проверка курса
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Проверить репозиторий
+        run: python3 tools/check.py
